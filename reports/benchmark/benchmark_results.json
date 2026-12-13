@@ -1,0 +1,188 @@
+{
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_physical": 14,
+    "cpu_logical": 20,
+    "ram_total_gb": 23.69,
+    "ram_available_gb_start": 8.5,
+    "python_version": "3.10.11",
+    "pyspark_version": "3.5.10",
+    "pandas_version": "2.3.3",
+    "pyarrow_version": "25.0.1",
+    "vaderSentiment_version": "3.3.2",
+    "psutil_version": "7.2.2",
+    "spark_master": "local[*]",
+    "spark_driver_memory": "4g",
+    "spark_shuffle_partitions": 20,
+    "cache_state": "DISABLED (no .cache()/.persist(); isolated subprocess reads fresh from Parquet on disk each run)"
+  },
+  "datasets": {
+    "100000": {
+      "label": "100K",
+      "videos_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_100K\\videos",
+      "comments_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_100K\\comments",
+      "video_rows": 2364,
+      "comment_rows": 100000,
+      "batches": 1,
+      "comment_parts": 8,
+      "disk_mb": 6.24
+    },
+    "1000000": {
+      "label": "1M",
+      "videos_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_1M\\videos",
+      "comments_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_1M\\comments",
+      "video_rows": 4728,
+      "comment_rows": 1000000,
+      "batches": 2,
+      "comment_parts": 16,
+      "disk_mb": 59.71
+    },
+    "5000000": {
+      "label": "5M",
+      "videos_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_5M\\videos",
+      "comments_dir": "D:\\data_ana_big\\data\\benchmark_tmp\\scale_5M\\comments",
+      "video_rows": 18912,
+      "comment_rows": 5000000,
+      "batches": 8,
+      "comment_parts": 20,
+      "disk_mb": 296.12
+    }
+  },
+  "summary": [
+    {
+      "scale": 100000,
+      "scale_label": "100K",
+      "engine": "pandas",
+      "runs_ok": 3,
+      "runs_total": 3,
+      "status": "OK",
+      "time_mean_sec": 9.53,
+      "time_std_sec": 0.11,
+      "compute_mean_sec": 9.53,
+      "compute_std_sec": 0.11,
+      "ram_mean_mb": 146.8,
+      "ram_std_mb": 3.1
+    },
+    {
+      "scale": 100000,
+      "scale_label": "100K",
+      "engine": "pyspark",
+      "runs_ok": 3,
+      "runs_total": 3,
+      "status": "OK",
+      "time_mean_sec": 16.06,
+      "time_std_sec": 0.43,
+      "compute_mean_sec": 11.9,
+      "compute_std_sec": 0.4,
+      "ram_mean_mb": 1042.0,
+      "ram_std_mb": 31.8
+    },
+    {
+      "scale": 1000000,
+      "scale_label": "1M",
+      "engine": "pandas",
+      "runs_ok": 3,
+      "runs_total": 3,
+      "status": "OK",
+      "time_mean_sec": 98.76,
+      "time_std_sec": 2.46,
+      "compute_mean_sec": 98.76,
+      "compute_std_sec": 2.46,
+      "ram_mean_mb": 539.9,
+      "ram_std_mb": 12.4
+    },
+    {
+      "scale": 1000000,
+      "scale_label": "1M",
+      "engine": "pyspark",
+      "runs_ok": 3,
+      "runs_total": 3,
+      "status": "OK",
+      "time_mean_sec": 38.1,
+      "time_std_sec": 1.62,
+      "compute_mean_sec": 34.05,
+      "compute_std_sec": 1.72,
+      "ram_mean_mb": 2404.3,
+      "ram_std_mb": 21.2
+    },
+    {
+      "scale": 5000000,
+      "scale_label": "5M",
+      "engine": "pandas",
+      "runs_ok": 2,
+      "runs_total": 3,
+      "status": "Partial (2/3 OK)",
+      "time_mean_sec": 594.91,
+      "time_std_sec": 142.68,
+      "compute_mean_sec": 594.91,
+      "compute_std_sec": 142.68,
+      "ram_mean_mb": 1908.5,
+      "ram_std_mb": 11.8
+    },
+    {
+      "scale": 5000000,
+      "scale_label": "5M",
+      "engine": "pyspark",
+      "runs_ok": 3,
+      "runs_total": 3,
+      "status": "OK",
+      "time_mean_sec": 154.28,
+      "time_std_sec": 12.11,
+      "compute_mean_sec": 150.19,
+      "compute_std_sec": 12.04,
+      "ram_mean_mb": 3764.3,
+      "ram_std_mb": 176.4
+    }
+  ],
+  "parity": [
+    {
+      "scale_label": "100K",
+      "status": "PASSED",
+      "passed": true,
+      "max_abs_diff": 0.0,
+      "column_diffs": {
+        "total_comments": 0.0,
+        "positive_rate": 0.0,
+        "neutral_rate": 0.0,
+        "negative_rate": 0.0,
+        "avg_sentiment_score": 0.0,
+        "avg_engagement_rate": 0.0
+      },
+      "categories_checked": 16,
+      "total_comments_checked": 100000
+    },
+    {
+      "scale_label": "1M",
+      "status": "PASSED",
+      "passed": true,
+      "max_abs_diff": 0.0,
+      "column_diffs": {
+        "total_comments": 0.0,
+        "positive_rate": 0.0,
+        "neutral_rate": 0.0,
+        "negative_rate": 0.0,
+        "avg_sentiment_score": 0.0,
+        "avg_engagement_rate": 0.0
+      },
+      "categories_checked": 16,
+      "total_comments_checked": 1000000
+    },
+    {
+      "scale_label": "5M",
+      "status": "PASSED",
+      "passed": true,
+      "max_abs_diff": 0.0,
+      "column_diffs": {
+        "total_comments": 0.0,
+        "positive_rate": 0.0,
+        "neutral_rate": 0.0,
+        "negative_rate": 0.0,
+        "avg_sentiment_score": 0.0,
+        "avg_engagement_rate": 0.0
+      },
+      "categories_checked": 16,
+      "total_comments_checked": 5000000
+    }
+  ]
+}
